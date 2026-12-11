@@ -365,7 +365,7 @@
         "align": "center",
         "hidePath": true,
         "mode": "open",
-        "directory": "auto",
+        "directory": "#{@{patchDir} ? @{patchDir} : 'auto'}",
         "extension": "*",
         "allowDir": false,
         "value": "",

@@ -590,6 +590,24 @@
             "onTouch": ""
           },
           {
+            "type": "variable",
+            "id": "samples/@{parent.variables.instance}/sampleDir",
+            "lock": false,
+            "comments": "Remembers this slot's last sample folder so the picker reopens there.",
+            "value": "",
+            "default": "",
+            "linkId": "",
+            "address": "auto",
+            "preArgs": "",
+            "typeTags": "",
+            "decimals": 2,
+            "target": "",
+            "bypass": false,
+            "onCreate": "",
+            "onValue": "",
+            "ignoreDefaults": false
+          },
+          {
             "type": "file",
             "top": 0,
             "left": 26,
@@ -624,11 +642,11 @@
             "ignoreDefaults": false,
             "bypass": false,
             "onCreate": "",
-            "onValue": "",
+            "onValue": "if (typeof value === 'string' && value.indexOf('/') >= 0) { set('samples/' + '@{parent.variables.instance}' + '/sampleDir', value.split('/').slice(0, -1).join('/'), {send: false}); }",
             "align": "center",
             "hidePath": true,
             "mode": "open",
-            "directory": "auto",
+            "directory": "#{@{samples/@{parent.variables.instance}/sampleDir} ? @{samples/@{parent.variables.instance}/sampleDir} : (@{projectRoot} ? @{projectRoot} + '/samples' : 'auto')}",
             "extension": "*",
             "allowDir": false,
             "click": false

@@ -760,6 +760,12 @@ OSCdef(\refreshSampleLibrary, {
 	"Sample library refreshed".postln;
 }, '/dreads/refreshSampleLibrary');
 
+// UI asks for its picker folders on load (SC also pushes them on boot and patch
+// load). Reply only if booted — ~basePath is set during start.
+OSCdef(\requestUiPaths, {
+	if (~basePath.notNil) { ~pushUiPaths.() };
+}, '/dreads/requestUiPaths');
+
 // Debug OSCFunc for catching all sample-related messages
 OSCFunc({ |msg, time, addr, port|
 	var path = msg[0];

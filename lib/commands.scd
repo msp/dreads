@@ -212,6 +212,7 @@
 				~applog.("synced → wireEngine", \debug);
 				~app.wireEngine.();
 				~app.booted = true;
+				~pushUiPaths.();   // UI may already be open — tell it where we are
 				~applog.("Dreads ready.");
 			}).play;
 		};

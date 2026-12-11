@@ -973,6 +973,7 @@
 
 	// Update UI to show loaded patch
 	~updatePatchUI.();
+	~pushPatchDir.();   // keep the patch picker's default on the current show's folder
 };
 
 ~loadRandomPatch = {

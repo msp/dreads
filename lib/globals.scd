@@ -61,6 +61,20 @@
 	~uiAddr;
 };
 
+// Tell the UI the folders its file pickers should default to, derived per-clone
+// (never hardcoded): the project root for the sample picker, and the current
+// patch's folder for the patch picker — so it follows the show you're working in
+// and stays consistent across tabs (SC is the shared memory the per-tab pickers
+// lack). Pushed on boot, on patch load, and on the UI's request — see
+// \requestUiPaths in osc.scd.
+~pushProjectRoot = { ~ui.().sendMsg("/projectRoot", ~basePath) };
+~pushPatchDir = {
+	if (~currentPatchTemplate.notNil) {
+		~ui.().sendMsg("/patchDir", ~currentPatchTemplate.standardizePath.dirname);
+	};
+};
+~pushUiPaths = { ~pushProjectRoot.(); ~pushPatchDir.() };
+
 ~td = {
 	if (~tdAddr.isNil) {
 		~tdAddr = NetAddr("127.0.0.1", 10000);
