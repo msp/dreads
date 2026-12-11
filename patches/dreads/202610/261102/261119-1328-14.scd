@@ -98,7 +98,7 @@
 		// $SAMPLE1
 		~sampleFactory.(
 			// $PRESET_SAMPLE_SCALARS_START
-			(atk: 0.09, bankName: 'msp-form-msp1', cloudsSend: 0.12, decay: 0.21, delaySend: 0.16, distAmount: 0.11, distDrive: 0.27, dur: 0.25, legato: 0.7, mul: 1.0, mute: 0.0, panDur: 0.1, phaseOffset: -0.25, rate: 2.14, rateMod: 0.0, revDamp: 0.8, revDrywet: 0.4, revFreeze: 0.0, revHp: 0.0, revTime: 0.31, reverbSend: 0.15, speed: 4.0, startPos: 0.54, tempo: 85.0, variant: 0.0, volume: 0.55, volumeMod: 0.3),
+			(atk: 0.09, bankName: 'msp-form-msp1', cloudsSend: 0.12, decay: 0.21, delaySend: 0.16, distAmount: 0.11, distDrive: 0.27, dur: 0.25, legato: 0.7, mul: 1.0, mute: 0.0, panDur: 0.1, phaseOffset: -0.25, rate: 2.14, rateMod: 0.0, revDamp: 0.8, revDrywet: 0.4, revFreeze: 0.0, revHp: 0.0, revTime: 0.31, reverbSend: 0.15, speed: 4.0, startPos: 0.5, tempo: 85.0, variant: 0.0, volume: 0.55, volumeMod: 0.3),
 			// $PRESET_SAMPLE_SCALARS_END
 			// $PRESET_SAMPLE_SEQUENCES_START
 			(
@@ -106,7 +106,7 @@
 				rate: \hold,
 				mul: \unit,
 				duration: \unit,
-				startPos: \hold,
+				startPos: Pbrown(0.48, 0.60, 0.01, inf).asStream, //OG 0.54
 				distAmount: \hold,
 				decay: \hold,
 			),
@@ -159,7 +159,7 @@
 			// $PRESET_SAMPLE_SCALARS_END
 			// $PRESET_SAMPLE_SEQUENCES_START
 			(
-				div: \unit,
+				div: Pxrand([1/4, 1/2, 1, 2, 3, 4], inf).asStream,
 				rate: \hold,
 				mul: \unit,
 				duration: \backbeat,
