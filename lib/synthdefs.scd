@@ -399,4 +399,22 @@ SynthDef(\panningSamplePlayer, {
 	Out.ar(out, LeakDC.ar(sig.tanh));
 }).add;
 
+// Plain mono sample player, no panning or FX — used by speaker-test.scd to send a
+// sound out each physical output in turn for speaker/routing checks. Keep it: the
+// test file is its only caller (was deleted once as "unused" and broke the tester).
+SynthDef(\testSamplePlayer, {
+	|out=0, bufnum=0, amp=1, rate=1, startPos=0, atk=0.01, rel=0.1, gate=1|
+	var sig, env;
+	env = EnvGen.kr(Env.asr(atk, 1, rel), gate, doneAction: 2);
+	sig = PlayBuf.ar(
+		numChannels: 1,
+		bufnum: bufnum,
+		rate: rate * BufRateScale.kr(bufnum),
+		startPos: startPos,
+		doneAction: 0
+	);
+	sig = sig * env * amp;
+	Out.ar(out, sig);
+}).add;
+
 )
