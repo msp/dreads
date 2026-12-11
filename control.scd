@@ -3,11 +3,19 @@ x.play(~tempoClock)
 
 x.stop;
 
+PlayBuf.ar
+
 ~tempoClock.tempo = 175/60;
 
 ~currentPatchTemplate.postln;
 
 ~pushStateToUI.()
+
+~fx.delay.set(\filterFreq, 200);
+
+rrand(0.4, 0.9)
+
+(~chords[\major7] ! 1 ) + 2
 
 (1-5)
 (1-5).mod(16)
@@ -54,9 +62,9 @@ Routine {
 
 //////////////// EUCL PRINT TEST ///////////////////////////////////
 
-~euclidean.(3, 8).postln;
+~euclidean.(5, 16).postln;
 
-~euclideanSeq.(7, 16).asStream.nextN(16, ()).postln;
+~euclideanSeq.(5, 16).asStream.nextN(16, ()).postln;
 
 
 //////////////// DELAYS TEST ///////////////////////////////////
