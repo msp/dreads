@@ -11,13 +11,29 @@ Quarks.gui
 
 ~tempoClock.tempo = 125/60;
 
-Safety
+Scale.directory
+
+(
+~scale = Scale.choose;
+// ~scale = Scale.chromatic;
+// ~scale = Scale.major;
+~scale.name;
+)
+
+([0, 4, 9] ! 2)
+
+(
+(~chords[\maj7] ! 2)
+++ (~chords[\min7] ! 2)
+)
 
 Platform.resourceDir
 
 ExampleFiles.sinedPink
 
 'foo-bar-baz'.class
+
+([1, 1, 2] ++ (1 ! 7) ++ (1 ! 20)).size
 
 ~pushStateToUI.()
 
@@ -333,14 +349,14 @@ MiClouds
 x = {
 	var buffer = Buffer.read(s, Platform.resourceDir +/+ "sounds/a11wlk01-44_1.aiff");
 	var input = PlayBuf.ar(1, buffer, 1, loop: 1)!2;
-	
+
 	var dens = LFNoise1.kr(0.3).range(0.3, 0.45);
-	
+
 	Out.ar(~cloudsBus, input);
 	// Out.ar(~delayBus, input);
 	// Out.ar(0, LeakDC.ar(input) * 0.2);
 	// MiClouds.ar(input, 0, 0, 0, dens, 0.5, drywet: 1, mode: 0);
-	
+
 }.play
 )
 )
@@ -528,16 +544,16 @@ Rotate2
 ~drones[0].nodeID
 
 
-// Test 1: minimal \set Pbind (matches Reddit example exactly)                                                                                 
-Pdef(\droneTest, Pbind(\type, \set, \id, ~drones[0].nodeID, \pitch, Pseq([40, 50, 60, 70], inf), \dur, 0.5)).play;                        
+// Test 1: minimal \set Pbind (matches Reddit example exactly)
+Pdef(\droneTest, Pbind(\type, \set, \id, ~drones[0].nodeID, \pitch, Pseq([40, 50, 60, 70], inf), \dur, 0.5)).play;
 
-// Test 2: same but with TempoClock                                                                                                            
+// Test 2: same but with TempoClock
 Pdef(\droneTest, Pbind(\type, \set, \id, ~drones[0].nodeID, \pitch, Pseq([40, 50, 60, 70], inf), \dur, 0.5)).play(~tempoClock);
 
 Pdef(\p1,Pbind(\id, ~drones[0].nodeID, \type, \set, \pitch, 200+Pwhite(0,50)))
 
 Pdef(\p1).play
 
-// Stop                                                   
-Pdef(\droneTest).stop; 
+// Stop
+Pdef(\droneTest).stop;
 Pdef(\p).stop; 
